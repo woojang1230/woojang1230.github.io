@@ -450,12 +450,14 @@
           </div>
           <div class="subline">2026년 7월 ~ 2027년 6월 적용값(보건복지부고시 제2026-31호). 2027년 7월 이후는 미고시라 새 고시 전까지 이 값으로 계산합니다(2027.7 이후 구간은 <b>예정·가정</b>).</div>
 
-          <div class="check" style="margin-top:10px">
-            <input type="checkbox" id="stdCredit" checked>
-            <label for="stdCredit">
-              <span class="ct">표준세액공제 13만원 반영</span>
-              <span class="cd">특별세액공제(보장성보험·의료비·교육비·기부금)와 월세액 세액공제를 신청하지 않은 경우에 적용됩니다.</span>
-            </label>
+          <div class="field" style="margin-top:10px">
+            <label for="deductionMode">보험료 공제 방식 <span class="hint">건강·장기요양·고용보험료 특별소득공제 vs 표준세액공제 13만원</span></label>
+            <select id="deductionMode">
+              <option value="auto" selected>자동 — 유리한 공제 적용</option>
+              <option value="special">특별소득공제 — 건강·장기요양·고용보험료 (표준세액공제 없음)</option>
+              <option value="standard">표준세액공제 13만원 (보험료 특별소득공제 없음)</option>
+            </select>
+            <div class="mini" style="margin-top:5px">건강·장기요양·고용보험료 특별소득공제와 표준세액공제 13만원은 중복 적용할 수 없어(소득세법 제59조의4 제9항, 국세청 안내) 둘 중 유리한 쪽을 적용합니다. 국민연금보험료 공제(소득세법 제51조의3)는 어느 쪽이든 유지됩니다.</div>
           </div>
         </div>
       </details>
@@ -506,7 +508,7 @@
           <tbody id="costRows"></tbody>
         </table>
 
-        <div class="taxorder" id="taxOrder"><b>소득세 계산 순서</b>총급여(연봉 − 비과세 식대) → 근로소득공제 → 인적공제(1명당 150만원) → 국민연금·건강보험·장기요양·고용보험료 공제 → 과세표준 × 세율 − 누진공제 = 산출세액 → 근로소득세액공제·자녀세액공제·표준세액공제 → 결정세액 → 지방소득세 10%</div>
+        <div class="taxorder" id="taxOrder"><b>소득세 계산 순서</b>총급여(연봉 − 비과세 식대) → 근로소득공제 → 인적공제(1명당 150만원) → 국민연금보험료 공제 + (건강·장기요양·고용보험료 특별소득공제 또는 표준세액공제 13만원 중 유리한 쪽) → 과세표준 × 세율 − 누진공제 = 산출세액 → 근로소득세액공제·자녀세액공제(·표준세액공제) → 결정세액 → 지방소득세 10%</div>
         <div class="taxorder" id="calcTrace"><b>이 연봉의 계산</b>–</div>
 
         <div class="exclude" id="notes"></div>
@@ -558,10 +560,10 @@
             <li><b>소득세 세율</b> — 과세표준 1,400만원 이하 6%, 5,000만원 이하 15%, 8,800만원 이하 24%, 1억 5천만원 이하 35%, 3억원 이하 38%, 5억원 이하 40%, 10억원 이하 42%, 10억원 초과 45%의 8구간 누진세율과 누진공제(소득세법 제55조)를 적용했습니다. 2026년 세법개정에서도 이 세율표는 그대로입니다.</li>
             <li><b>근로소득공제</b> — 총급여 500만원 이하 70%, 1,500만원 이하 350만원 + 초과분 40%, 4,500만원 이하 750만원 + 초과분 15%, 1억원 이하 1,200만원 + 초과분 5%, 1억원 초과 1,475만원 + 초과분 2%. 한도 2,000만원(소득세법 제47조).</li>
             <li><b>인적공제</b> — 기본공제 1명당 연 150만원(본인 포함, 소득세법 제50조). 2027년 귀속부터 배우자·부양가족의 소득 요건이 소득금액 100만원 → 300만원(근로소득만 있으면 총급여 500만원 → 750만원)으로 완화됩니다(2026.12.2. 국회 통과, 공포 전 — <b>예정·가정</b>). 경로우대·장애인·부녀자·한부모 추가공제는 반영하지 않았습니다.</li>
-            <li><b>보험료 소득공제</b> — 근로자가 부담하는 국민연금보험료(연금보험료공제)와 건강보험료·장기요양보험료·고용보험료(특별소득공제, 소득세법 제52조) 전액을 소득공제했습니다.</li>
+            <li><b>보험료 소득공제</b> — 근로자가 부담하는 국민연금보험료(연금보험료공제, 소득세법 제51조의3)는 전액 소득공제하고, 건강보험료·장기요양보험료·고용보험료(특별소득공제, 소득세법 제52조 제1항)는 표준세액공제 13만원과 <b>중복 적용할 수 없어</b> 둘 중 유리한 쪽을 적용했습니다.</li>
             <li><b>근로소득세액공제</b> — 산출세액 130만원 이하 55%, 초과분 30%. 한도는 총급여 3,300만원 이하 74만원, 3,300~7,000만원 74만원 − (총급여−3,300만원)×0.008(최소 66만원), 7,000만원~1억 2,000만원 66만원 − (총급여−7,000만원)×1/2(최소 50만원), 1억 2,000만원 초과 50만원 − (총급여−1억 2,000만원)×1/2(최소 20만원).</li>
             <li><b>자녀세액공제</b> — 자녀 1명 25만원, 2명 55만원, 3명 이상 55만원 + 2명 초과 1명당 40만원(소득세법 제59조의2①). 2027년 귀속 대상은 10세 이상 자녀입니다(2026년 9세 → 2028년 11세 → 2029년 12세 → 2030년 13세). 같은 해 출산·입양 세액공제는 2027년 1월 1일 이후 출산·입양 신고분부터 삭제됐습니다(2026-12-02 국회 통과, 공포 전 — <b>예정·가정</b>).</li>
-            <li><b>표준세액공제 13만원</b> — 특별소득공제·특별세액공제·월세액 세액공제를 신청하지 않은 경우 적용됩니다. 위 설정에서 끌 수 있습니다.</li>
+            <li><b>표준세액공제 13만원</b> — 소득세법 제59조의4 제9항에 따라 특별소득공제(제52조 제8항 신청: 건강·장기요양·고용보험료 등)·특별세액공제(보장성보험·의료비·교육비·기부금)·월세액 세액공제를 신청하지 않은 경우에만 적용됩니다(국세청 안내: 중복 적용 불가). 이 계산기는 ① 건강·장기요양·고용보험료 특별소득공제(국민연금보험료 공제는 유지)와 ② 표준세액공제 13만원(국민연금보험료 공제만 유지)을 각각 계산해 <b>결정세액이 낮은 쪽을 자동으로</b> 고르며, 위 「2027 요율·상한 직접 수정」에서 직접 고를 수도 있습니다.</li>
             <li><b>비과세 식대 월 20만원</b> — 근로자가 사내급식 등 음식물을 제공받지 않고 받는 식사대는 월 20만원(연 240만원)까지 소득세 비과세입니다(소득세법 제12조 제3호 러목). 4대보험료 계산 기준에서도 빠집니다. 30만원 상향안은 국회에 발의만 됐고 2027년에도 20만원입니다.</li>
             <li><b>지방소득세</b> — 소득세의 10%. 월 소득세는 연간 결정세액을 12로 나눠 원 단위로 절사하고, 지방소득세는 월 소득세의 10%를 절사했습니다.</li>
             <li><b>빠진 것</b> — 신용카드 등 소득공제, 의료비·교육비·보장성보험료 세액공제, 주택자금 공제, 월세 세액공제, 경로우대·장애인·부녀자·한부모 추가공제, 출산·입양 세액공제, 퇴직금 포함 연봉(÷13), 성과급 지급 시점, 4월 건강보험 정산, 회사별 상여·수당 구성. 실제 원천징수는 근로소득 간이세액표(2026-03-01 개정본, 2027년 표 미발표)를 따르므로 이 계산기(연간 정산 기준 추정)와 수천 원~수만 원 차이가 날 수 있습니다.</li>
@@ -711,7 +713,11 @@ function monthlyInsurance(taxableMonthly, rates, pensionMin, pensionMax) {
  *   year: 2027 | 2026,
  *   rates: { pension, health, ltc, employment } (없으면 연도 기본값),
  *   pensionMin, pensionMax: 국민연금 기준소득월액 상·하한,
- *   useStandardCredit: 표준세액공제 13만원 반영 여부(기본 true)
+ *   deductionMode: 'auto'(기본, 특별소득공제·표준세액공제 중 유리한 쪽 자동 선택)
+ *                  | 'special'(건강·장기요양·고용보험료 특별소득공제, 표준세액공제 없음)
+ *                  | 'standard'(표준세액공제 13만원, 건강·장기요양·고용보험료 특별소득공제 없음)
+ *                  국민연금보험료 공제(§51의3)는 어느 경우든 유지.
+ *   useStandardCredit: 이전 파라미터(false → special, true → standard)
  * }
  */
 function computeSalary(p) {
@@ -730,7 +736,18 @@ function computeSalary(p) {
   var children = Math.max(0, Math.round(num(p.children, 0)));
   var pensionMin = p.pensionMin !== undefined ? num(p.pensionMin, PENSION_MIN_2027) : PENSION_MIN_2027;
   var pensionMax = p.pensionMax !== undefined ? num(p.pensionMax, PENSION_MAX_2027) : PENSION_MAX_2027;
-  var useStandardCredit = p.useStandardCredit !== false;
+  /* 공제 방식: 'auto'(유리한 쪽 자동) | 'special'(건강·장기요양·고용보험료 특별소득공제) | 'standard'(표준세액공제 13만원)
+     - 소득세법 제59조의4 제9항: 특별소득공제(제52조제8항 신청)를 받으면 표준세액공제 13만원을 받을 수 없다.
+     - 국민연금보험료(연금보험료공제, 소득세법 제51조의3)는 어느 쪽을 택해도 그대로 공제된다.
+     - 이전 파라미터 useStandardCredit(false → special, true → standard)도 계속 받는다. */
+  var deductionMode = 'auto';
+  if (p.deductionMode === 'special' || p.deductionMode === 'standard' || p.deductionMode === 'auto') {
+    deductionMode = p.deductionMode;
+  } else if (p.useStandardCredit === false) {
+    deductionMode = 'special';
+  } else if (p.useStandardCredit === true) {
+    deductionMode = 'standard';
+  }
 
   var monthlyGross = Math.round(salary / 12);
   var monthlyTaxable = Math.max(0, monthlyGross - nonTaxableMonthly);
@@ -746,17 +763,55 @@ function computeSalary(p) {
   var annualHealth = ins.health * 12;
   var annualLtc = ins.ltc * 12;
   var annualEmployment = ins.employment * 12;
-  var insuranceDed = annualPension + annualHealth + annualLtc + annualEmployment;
-  var totalIncomeDed = Math.min(earnedIncome, basicDed + insuranceDed);
-  var taxBase = Math.max(0, earnedIncome - totalIncomeDed);
-
-  /* 세액 */
-  var calculatedTax = taxFromBase(taxBase);
-  var eitc = earnedIncomeTaxCredit(calculatedTax, annualGross);
   var childCredit = childTaxCredit(children);
-  var standardCredit = useStandardCredit ? STANDARD_TAX_CREDIT : 0;
-  var creditTotal = Math.min(calculatedTax, eitc + childCredit + standardCredit);
-  var determinedTax = Math.max(0, calculatedTax - creditTotal);
+
+  /* 경우 1: 건강·장기요양·고용보험료 특별소득공제(§52①) + 국민연금보험료 공제(§51의3), 표준세액공제 없음 */
+  var specialInsuranceDed = annualPension + annualHealth + annualLtc + annualEmployment;
+  var specialHealthLtcEmpDed = annualHealth + annualLtc + annualEmployment;
+  var specialTotalIncomeDed = Math.min(earnedIncome, basicDed + specialInsuranceDed);
+  var specialTaxBase = Math.max(0, earnedIncome - specialTotalIncomeDed);
+  var specialCalcTax = taxFromBase(specialTaxBase);
+  var specialEitc = earnedIncomeTaxCredit(specialCalcTax, annualGross);
+  var specialCreditTotal = Math.min(specialCalcTax, specialEitc + childCredit);
+  var specialDeterminedTax = Math.max(0, specialCalcTax - specialCreditTotal);
+
+  /* 경우 2: 표준세액공제 13만원(§59의4⑨) + 국민연금보험료 공제만(§51의3), 건강·장기요양·고용보험료 특별소득공제 없음 */
+  var standardInsuranceDed = annualPension;
+  var standardTotalIncomeDed = Math.min(earnedIncome, basicDed + standardInsuranceDed);
+  var standardTaxBase = Math.max(0, earnedIncome - standardTotalIncomeDed);
+  var standardCalcTax = taxFromBase(standardTaxBase);
+  var standardEitc = earnedIncomeTaxCredit(standardCalcTax, annualGross);
+  var standardBaseCredit = Math.min(standardCalcTax, standardEitc + childCredit);
+  var standardCreditApplied = Math.max(0, Math.min(standardCalcTax, standardEitc + childCredit + STANDARD_TAX_CREDIT) - standardBaseCredit);
+  var standardCreditTotal = standardBaseCredit + standardCreditApplied;
+  var standardDeterminedTax = Math.max(0, standardCalcTax - standardCreditTotal);
+
+  /* 적용할 공제 방식 결정 (자동이면 결정세액이 낮은 쪽) */
+  var chosenMode = deductionMode;
+  if (deductionMode === 'auto') {
+    chosenMode = (standardDeterminedTax < specialDeterminedTax) ? 'standard' : 'special';
+  }
+
+  var insuranceDed, totalIncomeDed, taxBase, calculatedTax, eitc, standardCredit, creditTotal, determinedTax;
+  if (chosenMode === 'standard') {
+    insuranceDed = standardInsuranceDed;
+    totalIncomeDed = standardTotalIncomeDed;
+    taxBase = standardTaxBase;
+    calculatedTax = standardCalcTax;
+    eitc = standardEitc;
+    standardCredit = standardCreditApplied;
+    creditTotal = standardCreditTotal;
+    determinedTax = standardDeterminedTax;
+  } else {
+    insuranceDed = specialInsuranceDed;
+    totalIncomeDed = specialTotalIncomeDed;
+    taxBase = specialTaxBase;
+    calculatedTax = specialCalcTax;
+    eitc = specialEitc;
+    standardCredit = 0;
+    creditTotal = specialCreditTotal;
+    determinedTax = specialDeterminedTax;
+  }
 
   /* 월 원천징수 기준으로 환산 (지방소득세는 월 소득세의 10%) */
   var monthlyIncomeTax = floorWon(determinedTax / 12);
@@ -787,6 +842,7 @@ function computeSalary(p) {
     annualLtc: annualLtc,
     annualEmployment: annualEmployment,
     insuranceDeduction: insuranceDed,
+    healthLtcEmpDeduction: (chosenMode === 'standard' ? 0 : specialHealthLtcEmpDed),
     totalIncomeDeduction: totalIncomeDed,
     taxBase: taxBase,
     calculatedTax: calculatedTax,
@@ -795,6 +851,14 @@ function computeSalary(p) {
     standardCredit: standardCredit,
     creditTotal: creditTotal,
     determinedTax: determinedTax,
+    deductionModeSetting: deductionMode,
+    deductionMode: chosenMode,
+    specialDeterminedTax: specialDeterminedTax,
+    standardDeterminedTax: standardDeterminedTax,
+    specialTaxBase: specialTaxBase,
+    standardTaxBase: standardTaxBase,
+    specialInsuranceDeduction: specialInsuranceDed,
+    standardInsuranceDeduction: standardInsuranceDed,
     monthlyIncomeTax: monthlyIncomeTax,
     monthlyLocalTax: monthlyLocalTax,
     monthlyTaxTotal: monthlyTaxTotal,
@@ -845,7 +909,7 @@ function fmtWon(v) { return fmtAmount(v) + '\uC6D0'; }
     rates: { pension: 5.0, health: 3.595, ltc: 13.90, employment: 0.9 },
     pensionMin: 410000,
     pensionMax: 6590000,
-    useStandardCredit: true
+    deductionMode: 'auto'
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -867,7 +931,7 @@ function fmtWon(v) { return fmtAmount(v) + '\uC6D0'; }
     empRaise: $('empRaise'),
     pensionMin: $('pensionMin'),
     pensionMax: $('pensionMax'),
-    stdCredit: $('stdCredit'),
+    deductionMode: $('deductionMode'),
     netMonthly: $('netMonthly'),
     netSub: $('netSub'),
     deductBadge: $('deductBadge'),
@@ -913,7 +977,7 @@ function fmtWon(v) { return fmtAmount(v) + '\uC6D0'; }
       },
       pensionMin: num(els.pensionMin.value, DEFAULTS.pensionMin),
       pensionMax: num(els.pensionMax.value, DEFAULTS.pensionMax),
-      useStandardCredit: els.stdCredit.checked
+      deductionMode: els.deductionMode.value
     };
   }
 
@@ -984,15 +1048,17 @@ function fmtWon(v) { return fmtAmount(v) + '\uC6D0'; }
     els.costRows.innerHTML = html;
 
     /* 계산 과정 */
+    var modeLabel = r.deductionMode === 'standard' ? '표준세액공제 13만원' : '건강·장기요양·고용보험료 특별소득공제';
     els.calcTrace.innerHTML = '<b>이 연봉의 계산</b>총급여 ' + fmtAmount(r.annualGross)
       + ' − 근로소득공제 ' + fmtAmount(r.earnedDeduction)
       + ' − 인적공제 ' + fmtAmount(r.basicDeduction)
-      + ' − 보험료 공제 ' + fmtAmount(r.insuranceDeduction)
+      + ' − 보험료 공제 ' + fmtAmount(r.insuranceDeduction) + (r.deductionMode === 'standard' ? '(국민연금보험료만)' : '(국민연금+건강·장기요양·고용)')
       + ' → 과세표준 ' + fmtAmount(r.taxBase)
       + ' → 산출세액 ' + fmtAmount(r.calculatedTax)
       + ' − 세액공제 ' + fmtAmount(r.creditTotal) + '(근로소득세액공제 ' + fmtAmount(r.eitc) + '·자녀 ' + fmtAmount(r.childCredit) + '·표준 ' + fmtAmount(r.standardCredit) + ')'
       + ' → 결정세액 ' + fmtAmount(r.determinedTax)
-      + ' → 월 소득세 ' + fmtAmount(r.monthlyIncomeTax) + ' + 지방소득세 ' + fmtAmount(r.monthlyLocalTax) + '원';
+      + ' → 월 소득세 ' + fmtAmount(r.monthlyIncomeTax) + ' + 지방소득세 ' + fmtAmount(r.monthlyLocalTax) + '원'
+      + ' · 공제 방식 비교: 특별소득공제 결정세액 ' + fmtAmount(r.specialDeterminedTax) + '원 vs 표준세액공제 결정세액 ' + fmtAmount(r.standardDeterminedTax) + '원 → ' + modeLabel + ' 적용';
 
     /* 주의 문구 */
     var notes = [];
@@ -1004,8 +1070,10 @@ function fmtWon(v) { return fmtAmount(v) + '\uC6D0'; }
     } else {
       notes.push('<b>고용보험</b> — 현행 0.9%(실업급여 1.8%의 절반)로 계산했습니다. 1.0% 인상안(2026-09-22 입법예고, 2026-12-13 기준 공포 전 — <b>예정·가정</b>)은 위 「2027 요율·상한 직접 수정」에서 반영할 수 있습니다.');
     }
-    if (els.stdCredit.checked) {
-      notes.push('<b>표준세액공제 13만원</b> — 특별세액공제(보장성보험·의료비·교육비·기부금)와 월세액 세액공제를 신청하지 않은 경우에만 적용됩니다. 이런 공제를 받으면 표준세액공제는 빠집니다.');
+    if (r.deductionMode === 'standard') {
+      notes.push('<b>표준세액공제 13만원 적용</b> — 건강·장기요양·고용보험료 특별소득공제와는 중복 적용할 수 없어(소득세법 제59조의4 제9항, 국세청 안내) 보험료 특별소득공제 대신 표준세액공제를 택했습니다. 국민연금보험료 공제는 그대로 적용됩니다. 이 연봉에서는 표준세액공제 쪽 결정세액이 ' + fmtWon(Math.max(0, r.specialDeterminedTax - r.standardDeterminedTax)) + ' 낮습니다.' + (r.deductionModeSetting === 'auto' ? '' : ' (설정에서 직접 고른 방식)'));
+    } else {
+      notes.push('<b>건강·장기요양·고용보험료 특별소득공제 적용</b> — 표준세액공제 13만원과는 중복 적용할 수 없어(소득세법 제59조의4 제9항, 국세청 안내) 표준세액공제 대신 보험료 특별소득공제를 택했습니다. 국민연금보험료 공제는 그대로 적용됩니다. 이 연봉에서는 특별소득공제 쪽 결정세액이 ' + fmtWon(Math.max(0, r.standardDeterminedTax - r.specialDeterminedTax)) + ' 낮습니다.' + (r.deductionModeSetting === 'auto' ? '' : ' (설정에서 직접 고른 방식)'));
     }
     notes.push('<b>2027년 귀속 변경(예정·가정)</b> — 부양가족 기본공제 소득요건이 소득금액 300만원(총급여 750만원)으로 완화되고, 자녀세액공제 대상은 10세 이상(2026년 9세 → 매년 1세 상향)입니다(2026-12-02 국회 통과, 공포 전).');
     notes.push('<b>실제 급여명세서와 차이</b> — 회사는 근로소득 간이세액표(2026-03-01 개정본, 2027년 표 미발표)로 매달 원천징수합니다. 이 계산기는 연간 기준 과세표준을 12로 나눈 추정치라 명세서와 수천 원~수만 원 차이날 수 있습니다.');
@@ -1035,7 +1103,7 @@ function fmtWon(v) { return fmtAmount(v) + '\uC6D0'; }
   els.children.addEventListener('change', render);
 
   /* 이벤트: 요율 설정 */
-  ['ratePension', 'rateHealth', 'rateLtc', 'rateEmployment', 'pensionMin', 'pensionMax', 'stdCredit'].forEach(function (id) {
+  ['ratePension', 'rateHealth', 'rateLtc', 'rateEmployment', 'pensionMin', 'pensionMax', 'deductionMode'].forEach(function (id) {
     els[id].addEventListener('input', render);
     els[id].addEventListener('change', render);
   });
@@ -1061,7 +1129,7 @@ function fmtWon(v) { return fmtAmount(v) + '\uC6D0'; }
     els.empRaise.checked = false;
     els.pensionMin.value = DEFAULTS.pensionMin;
     els.pensionMax.value = DEFAULTS.pensionMax;
-    els.stdCredit.checked = DEFAULTS.useStandardCredit;
+    els.deductionMode.value = DEFAULTS.deductionMode;
     syncPresets(DEFAULTS.salaryMan);
     render();
     toast('처음 값으로 돌렸어요');
