@@ -320,13 +320,22 @@
   .rel-name{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.4}
   .rel-desc{font-size:11px;color:var(--muted);line-height:1.5;letter-spacing:0}
   .rel-go{font-size:11px;font-weight:800;color:var(--brand);margin-top:4px;letter-spacing:-0.01em}
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .hub-back{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:var(--muted);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;letter-spacing:-0.01em;transition:.15s}
+  .hub-back:hover{color:var(--brand);border-color:#c7d2fe;background:#fbfdff}
+  .rel-hub{margin:10px 0 0;font-size:11.5px;font-weight:800;letter-spacing:-0.01em}
+  .rel-hub a{color:var(--brand);text-decoration:none}
+  .rel-hub a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header class="top">
-    <span class="kicker">🧮 연봉 계산기</span>
+    <div class="top-row">
+      <span class="kicker">🧮 연봉 계산기</span>
+      <a class="hub-back" href="https://woojang1230.github.io/">← 병학의 웹툴 모음</a>
+    </div>
     <h1>2027 연봉 실수령액 계산기</h1>
     <p class="lede">연봉과 <b>비과세 식대</b>·<b>부양가족</b>·<b>자녀 수</b>를 넣으면 <b>2027년 4대보험 요율</b>과 <b>근로소득세</b>를 반영한 <b>월 실수령액</b>을 계산합니다. 2026년 요율과 비교해 내년 월급이 얼마나 달라지는지도 같이 보여 드립니다. 입력값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.</p>
     <div class="basis">
@@ -538,6 +547,7 @@
             <span class="rel-go">열어 보기 →</span>
           </a>
         </div>
+        <p class="rel-hub"><a href="https://woojang1230.github.io/">병학의 웹툴 모음 전체 보기 →</a></p>
       </section>
 
       <div class="copy-layer" id="copyLayer" hidden>
