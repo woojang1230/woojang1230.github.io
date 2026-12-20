@@ -333,7 +333,7 @@
     <p class="lede">물품가·현지세금·배송비·수수료를 넣으면 <b>면세인지 과세인지</b> 판정하고, 관부가세와 배대지·카드 수수료까지 더한 <b>직구 총비용</b>을 <b>국내 판매가</b>와 비교합니다. 입력값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.</p>
     <div class="basis">
       <span>ⓘ</span>
-      <span><b>적용 기준: 관세청 고시 과세환율 2026-12-13~12-19</b> · 자가사용 면세한도 미화 $150(미국발 목록통관 $200) — 실제 세액은 세관 심사로 확정됩니다. 환율·세율은 직접 수정할 수 있습니다.</span>
+      <span><b>적용 기준: 관세청 고시 과세환율 2026-12-20~12-26</b> · 자가사용 면세한도 미화 $150(미국발 목록통관 $200) — 실제 세액은 세관 심사로 확정됩니다. 환율·세율은 직접 수정할 수 있습니다.</span>
     </div>
   </header>
 
@@ -364,8 +364,8 @@
         </div>
 
         <div class="field">
-          <label for="fxRate">적용 환율 <span class="hint" id="fxBasis">관세청 고시 2026-12-13~12-19</span></label>
-          <div class="input-wrap"><span class="unit" id="fxPrefix">1 USD =</span><input id="fxRate" type="number" inputmode="decimal" min="0" step="0.01" value="1317.78"><span class="unit">원</span></div>
+          <label for="fxRate">적용 환율 <span class="hint" id="fxBasis">관세청 고시 2026-12-20~12-26</span></label>
+          <div class="input-wrap"><span class="unit" id="fxPrefix">1 USD =</span><input id="fxRate" type="number" inputmode="decimal" min="0" step="0.01" value="1337.88"><span class="unit">원</span></div>
           <div class="subline" id="fxNote">면세 한도($150/$200)도 이 USD 고시환율로 원화 환산해 비교합니다.</div>
         </div>
 
@@ -488,22 +488,22 @@
           <div class="grid2">
             <div class="field">
               <label for="rateUSD">1 USD =</label>
-              <div class="input-wrap"><input id="rateUSD" type="number" inputmode="decimal" min="0" step="0.01" value="1317.78"><span class="unit">원</span></div>
+              <div class="input-wrap"><input id="rateUSD" type="number" inputmode="decimal" min="0" step="0.01" value="1337.88"><span class="unit">원</span></div>
             </div>
             <div class="field">
               <label for="rateJPY">1 JPY =</label>
-              <div class="input-wrap"><input id="rateJPY" type="number" inputmode="decimal" min="0" step="0.0001" value="8.1898"><span class="unit">원</span></div>
+              <div class="input-wrap"><input id="rateJPY" type="number" inputmode="decimal" min="0" step="0.0001" value="8.2709"><span class="unit">원</span></div>
             </div>
             <div class="field">
               <label for="rateEUR">1 EUR =</label>
-              <div class="input-wrap"><input id="rateEUR" type="number" inputmode="decimal" min="0" step="0.01" value="1428.7"><span class="unit">원</span></div>
+              <div class="input-wrap"><input id="rateEUR" type="number" inputmode="decimal" min="0" step="0.01" value="1436.6"><span class="unit">원</span></div>
             </div>
             <div class="field">
               <label for="rateCNY">1 CNY =</label>
-              <div class="input-wrap"><input id="rateCNY" type="number" inputmode="decimal" min="0" step="0.01" value="197.52"><span class="unit">원</span></div>
+              <div class="input-wrap"><input id="rateCNY" type="number" inputmode="decimal" min="0" step="0.01" value="199.6"><span class="unit">원</span></div>
             </div>
           </div>
-          <div class="subline">관세청 UNIPASS 주간 고시환율(2026-12-13~12-19). 실제 세액은 수입신고일이 속한 주의 환율로 정해집니다.</div>
+          <div class="subline">관세청 UNIPASS 주간 고시환율(2026-12-20~12-26). 실제 세액은 수입신고일이 속한 주의 환율로 정해집니다.</div>
 
           <div class="sect">세율</div>
           <div class="grid2">
@@ -673,7 +673,7 @@
             <li><b>과세가격</b> = 물품가격 + 국제 배송비 + 보험료. 한도를 넘으면 초과분만이 아니라 <b>과세가격 전체</b>에 세금이 붙습니다.</li>
             <li><b>세금</b> — 관세 = 과세가격 × 품목 관세율, 부가세 = (과세가격 + 관세 + 개별소비세 + 교육세) × 10%. 세액은 원 미만을 버립니다(관세청 예상세액 조회와 같은 방식). 개별소비세는 고급 가방·시계가 개당 (과세가격+관세) 200만원을 넘을 때 초과분의 20%, 교육세는 개별소비세의 30%이고, 이 두 금액은 부가세 과세표준에 포함됩니다(개별소비세법 시행령 제4조).</li>
             <li><b>품목 세율(참고)</b> — 의류·신발 13%, 가방·시계·완구·건강기능식품·식품 8%, 화장품·향수 6.5%(WTO 협정세율), 스마트폰·노트북·태블릿 0%(ITA). 관세청 예상세액 조회의 기본관세는 화장품·IT 제품도 8%로 표시되지만, 실제 통관에서는 더 낮은 협정세율이 적용됩니다. 같은 품목도 소재·HS 품목분류에 따라 달라지므로 결과는 <b>참고용</b>입니다.</li>
-            <li><b>환율</b> — 결제일이 아니라 수입신고일이 속한 주의 관세청 고시 과세환율을 씁니다. 위 기본값은 2026-12-13~12-19 적용분입니다.</li>
+            <li><b>환율</b> — 결제일이 아니라 수입신고일이 속한 주의 관세청 고시 과세환율을 씁니다. 위 기본값은 2026-12-20~12-26 적용분입니다.</li>
             <li><b>합산과세</b> — 같은 날 같은 판매자에서 샀거나 한 운송장으로 나뉘어 들어오면 물품가격이 합산됩니다. 한도에 걸릴 듯하면 주문을 나눠도 소용없을 수 있습니다.</li>
             <li><b>빠진 것</b> — 주류·담배(주세·담배소비세), 의약품, 자동차, 고가 보석(500만원 기준), 상업용 수량, FTA 협정세율, 반품 환급, 국내 재배송비. 국제우편은 특송과 달리 간이세율(일반 15%, 의류·섬유·신발 18%)이 적용될 수 있어 이 계산기(특송 기준)와 다릅니다.</li>
             <li><b>카드 수수료</b> — 해외카드 수수료(카드사별 1.0~2.0%)는 실제 카드 청구액에 붙습니다. 기본값은 해외 쇼핑몰에서 카드로 결제하는 금액(물품가+현지세금+현지배송) 기준이고, 국제배송비·보험료까지 같은 카드로 결제했다면 「국제배송까지 포함」을 고르세요. 배대지·통관 수수료는 원화로 따로 내는 비용이라 수수료 기준에서 뺐습니다.</li>
@@ -685,7 +685,7 @@
 
       <footer class="foot">
         <b>해외직구 관부가세 계산기</b> · 2026-12 기준<br>
-        과세환율 2026-12-13~12-19 · 참고용 · 실제 세액은 세관 심사로 확정
+        과세환율 2026-12-20~12-26 · 참고용 · 실제 세액은 세관 심사로 확정
       </footer>
     </div>
   </div>
@@ -710,9 +710,9 @@ var CURRENCIES = {
   CNY: { code: 'CNY', symbol: '\u5143', unit: '위안', decimals: 2, label: '중국' }
 };
 
-/* 관세청 UNIPASS 주간 고시 과세환율 (2026-12-13~12-19 적용) */
-var FX_DEFAULT = { USD: 1317.78, JPY: 8.1898, EUR: 1428.70, CNY: 197.52 };
-var FX_BASIS = '2026-12-13~2026-12-19';
+/* 관세청 UNIPASS 주간 고시 과세환율 (2026-12-20~12-26 적용) */
+var FX_DEFAULT = { USD: 1337.88, JPY: 8.2709, EUR: 1436.60, CNY: 199.60 };
+var FX_BASIS = '2026-12-20~2026-12-26';
 
 var FREE_LIMIT_USD = 150;
 var US_LIMIT_USD = 200;
