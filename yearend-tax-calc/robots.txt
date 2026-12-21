@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://woojang1230.github.io/yearend-tax-calc/sitemap.xml
