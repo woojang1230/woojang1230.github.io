@@ -509,12 +509,12 @@
           <div class="kpi">
             <div class="klabel">ROAS 손익분기</div>
             <div class="kvalue" id="roasBep">–</div>
-            <div class="knote">이보다 낮으면 적자</div>
+            <div class="knote">이 값 이상이면 본전 이상 · 올림 표시</div>
           </div>
           <div class="kpi">
             <div class="klabel">허용 광고비</div>
             <div class="kvalue" id="allowableAd">–</div>
-            <div class="knote">순이익 0이 되는 최대 광고비</div>
+            <div class="knote">순이익 0이 되는 최대 광고비 · 내림 표시</div>
           </div>
         </div>
 
@@ -1064,6 +1064,68 @@ function roasBep(p) {
   };
 }
 
+/*
+ * 화면·복사에 표시할 ROAS 손익분기(정수 %).
+ * 표시값을 반올림하면 실제 손익분기보다 낮아져 그 값을 그대로 쓸 때 소액 손실이 날 수 있으므로
+ * 올림하고, 수치 탐색 오차(정확히 정수인 경계: 예 200.00000000000009%)는
+ * 실제 계산으로 확인해 불필요하게 1%p 올리지 않는다.
+ */
+function roasBepCeil(p) {
+  var rb = roasBep(p);
+  if (!rb.roasPct || !isFinite(rb.roasPct)) { return null; }
+  var n = Math.ceil(rb.roasPct - 1e-7);
+  var probe = shallowCopy(p);
+  probe.adMode = 'roas';
+  var eps = 1e-9 * Math.max(1, num(p.price));
+  var guard = 0;
+  while (guard < 1000) {
+    probe.roas = n;
+    if (computeMargin(probe).netProfit >= -eps) { break; }
+    n += 1;
+    guard++;
+  }
+  return n;
+}
+
+/*
+ * 현재 ROAS 달성/미달 판정(title 문구).
+ * 화면 표시용 올림 손익분기(roasBepCeil)와 분리해 실제 예상 순이익(r.netProfit) 기준으로 판정한다.
+ * 예: 19,900/5,000에서 216.5% 입력 → 순이익 +5.10원이므로 미달이 아니라 본전 이상.
+ * 정액 광고 모드이거나 ROAS 값이 없으면 판정하지 않고 빈 문자열로 초기화한다.
+ * 정확히 0원인 경계의 부동소수 오차(-1e-13 등)는 -1e-9 허용 오차로 본전 이상 처리한다.
+ */
+function roasBepTitle(p, r) {
+  var res = r || computeMargin(p);
+  if (res.adMode !== 'roas' || !(res.roas > 0)) { return ''; }
+  return res.netProfit >= -1e-9
+    ? '현재 ROAS는 손익분기 이상입니다'
+    : '현재 ROAS가 손익분기보다 낮습니다';
+}
+
+/*
+ * 화면·복사에 표시할 허용 광고비(정액 광고비 기준 최대 광고비).
+ * 이 값은 순이익이 0이 되는 경계값이라 반올림해 표시하면 한도를 넘어 소액 손실이 날 수 있으므로
+ * 통화 최소 단위(KRW·JPY 1, USD 0.01)로 내림하고, 그 값에서 실제 순이익이 0 이상인지 확인한다.
+ */
+function allowableAdFloor(p, currency) {
+  var rb = roasBep(p);
+  var v = rb.allowableAd;
+  if (v === null || v === undefined || !isFinite(v)) { return v; }
+  var unit = Math.pow(10, currencyOf(currency).decimals);
+  var n = Math.max(0, Math.floor(v * unit + 1e-9));
+  var probe = shallowCopy(p);
+  probe.adMode = 'fixed';
+  var eps = 1e-9 * Math.max(1, num(p.price));
+  var guard = 0;
+  while (n > 0 && guard < 1000) {
+    probe.adFixed = n / unit;
+    if (computeMargin(probe).netProfit >= -eps) { break; }
+    n -= 1;
+    guard++;
+  }
+  return n / unit;
+}
+
 /* 숫자 포맷: 1,234.56 */
 function fmtAmount(v, decimals) {
   var d = typeof decimals === 'number' ? decimals : 0;
@@ -1345,17 +1407,18 @@ function fmtPct(v, d) {
       els.bepNote.textContent = '판매가를 올려도 순이익이 나지 않는 구조입니다';
     }
 
-    // ROAS 손익분기
-    var rb = roasBep(inp);
-    if (rb.roasPct && isFinite(rb.roasPct)) {
-      els.roasBep.textContent = fmtPct(rb.roasPct, 0);
-      var ok = false;
-      if (r.adMode === 'roas' && r.roas > 0) { ok = r.roas >= rb.roasPct; }
-      els.roasBep.title = ok ? '현재 ROAS는 손익분기 이상입니다' : '현재 ROAS가 손익분기보다 낮습니다';
+    // ROAS 손익분기 (표시값을 그대로 써도 손실이 나지 않도록 정수 %로 올림)
+    var roasBepPct = roasBepCeil(inp);
+    if (roasBepPct !== null) {
+      els.roasBep.textContent = fmtPct(roasBepPct, 0);
     } else {
       els.roasBep.textContent = '–';
     }
-    els.allowableAd.textContent = symbolOf(cur) + money(rb.allowableAd, cur);
+    // 현재 ROAS 달성/미달 판정은 표시용 올림값이 아니라 실제 예상 순이익 기준.
+    // 판정 대상이 아니면(손익분기 없음·정액 광고·ROAS 값 없음) 이전 title이 남지 않도록 빈 문자열로 초기화.
+    els.roasBep.title = roasBepPct !== null ? roasBepTitle(inp, r) : '';
+    // 허용 광고비 (표시값을 그대로 써도 손실이 나지 않도록 통화 최소 단위로 내림)
+    els.allowableAd.textContent = symbolOf(cur) + money(allowableAdFloor(inp, cur), cur);
 
     // 목표 마진 역산
     var tGoal = Math.max(0, Math.min(90, num(els.targetMargin.value, 10)));
@@ -1448,8 +1511,8 @@ function fmtPct(v, d) {
     if (bep.found && bep.value !== null) {
       L.push('손익분기 판매가 ' + sym + money(roundUpPrice(bep.value, cur), cur));
     }
-    var rb = roasBep(inp);
-    if (rb.roasPct) { L.push('ROAS 손익분기 ' + fmtPct(rb.roasPct, 0) + ' / 허용 광고비 ' + sym + money(rb.allowableAd, cur)); }
+    var roasBepPct = roasBepCeil(inp);
+    if (roasBepPct !== null) { L.push('ROAS 손익분기 ' + fmtPct(roasBepPct, 0) + ' / 허용 광고비 ' + sym + money(allowableAdFloor(inp, cur), cur)); }
     var tGoal = Math.max(0, Math.min(90, num(els.targetMargin.value, 10)));
     var tp = solveTargetMarginPrice(inp, tGoal);
     if (tp.found && tp.value !== null) {
